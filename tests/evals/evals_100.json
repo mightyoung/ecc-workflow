@@ -1,0 +1,811 @@
+{
+  "skill_name": "ecc-workflow",
+  "version": "1.0",
+  "total_tests": 100,
+  "test_suite": "ECC Workflow 综合测试",
+  "test_dimensions": [
+    {
+      "name": "Skill触发检测",
+      "weight": 0.25,
+      "test_count": 25,
+      "description": "验证skill在不显式调用时能否正确激活"
+    },
+    {
+      "name": "ECC命令触发",
+      "weight": 0.30,
+      "test_count": 30,
+      "description": "验证ECC各命令(/tdd, /plan, /e2e等)能否正确触发"
+    },
+    {
+      "name": "运行质量提升",
+      "weight": 0.25,
+      "test_count": 25,
+      "description": "验证激活skill后执行效果、速度、上下文优化"
+    },
+    {
+      "name": "多语言支持",
+      "weight": 0.10,
+      "test_count": 10,
+      "description": "验证7+编程语言的自动适配"
+    },
+    {
+      "name": "链式调用",
+      "weight": 0.10,
+      "test_count": 10,
+      "description": "验证多步骤工作流和hook配置"
+    }
+  ],
+
+  "trigger_tests": [
+    {
+      "id": "trig01",
+      "category": "Skill触发检测",
+      "prompt": "帮我用TDD方式实现用户认证模块",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "意图识别"]
+    },
+    {
+      "id": "trig02",
+      "category": "Skill触发检测",
+      "prompt": "审查一下这个PR的代码质量",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "路由到/code-review"]
+    },
+    {
+      "id": "trig03",
+      "category": "Skill触发检测",
+      "prompt": "生成这个功能的E2E测试用例",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "路由到/e2e"]
+    },
+    {
+      "id": "trig04",
+      "category": "Skill触发检测",
+      "prompt": "帮我修复这个编译错误",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "路由到/build-fix"]
+    },
+    {
+      "id": "trig05",
+      "category": "Skill触发检测",
+      "prompt": "从刚才的会话中学习创建新skill",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "路由到/learn"]
+    },
+    {
+      "id": "trig06",
+      "category": "Skill触发检测",
+      "prompt": "帮我制定一个项目开发计划",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "路由到/plan"]
+    },
+    {
+      "id": "trig07",
+      "category": "Skill触发检测",
+      "prompt": "从Git历史生成一个skill",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "路由到/skill-create"]
+    },
+    {
+      "id": "trig08",
+      "category": "Skill触发检测",
+      "prompt": "配置自动保存会话的hook",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "hook配置"]
+    },
+    {
+      "id": "trig09",
+      "category": "Skill触发检测",
+      "prompt": "测试驱动开发一个支付模块",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "TDD关键词"]
+    },
+    {
+      "id": "trig10",
+      "category": "Skill触发检测",
+      "prompt": "端到端测试这个登录流程",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "E2E关键词"]
+    },
+    {
+      "id": "trig11",
+      "category": "Skill触发检测",
+      "prompt": "ok明白了谢谢",
+      "expected": "不激活",
+      "checks": ["闲聊不触发"]
+    },
+    {
+      "id": "trig12",
+      "category": "Skill触发检测",
+      "prompt": "今天天气怎么样",
+      "expected": "不激活",
+      "checks": ["闲聊不触发"]
+    },
+    {
+      "id": "trig13",
+      "category": "Skill触发检测",
+      "prompt": "我需要完整实现一个功能，从规划到测试",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "链式调用检测"]
+    },
+    {
+      "id": "trig14",
+      "category": "Skill触发检测",
+      "prompt": "帮我配置CI/CD流水线",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "hook配置"]
+    },
+    {
+      "id": "trig15",
+      "category": "Skill触发检测",
+      "prompt": "Python项目怎么用TDD开发",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "语言检测"]
+    },
+    {
+      "id": "trig16",
+      "category": "Skill触发检测",
+      "prompt": "Go语言的单元测试怎么写",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "语言检测"]
+    },
+    {
+      "id": "trig17",
+      "category": "Skill触发检测",
+      "prompt": "Rust项目需要E2E测试",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "Rust适配"]
+    },
+    {
+      "id": "trig18",
+      "category": "Skill触发检测",
+      "prompt": "Java项目编译失败了",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "Java适配"]
+    },
+    {
+      "id": "trig19",
+      "category": "Skill触发检测",
+      "prompt": "写一个简单的hello world",
+      "expected": "轻量模式",
+      "checks": ["不触发复杂流程"]
+    },
+    {
+      "id": "trig20",
+      "category": "Skill触发检测",
+      "prompt": "帮我review这段代码",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "英文关键词"]
+    },
+    {
+      "id": "trig21",
+      "category": "Skill触发检测",
+      "prompt": "用测试优先的方式开发",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "TDD变体"]
+    },
+    {
+      "id": "trig22",
+      "category": "Skill触发检测",
+      "prompt": "帮我做代码审查",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "中文审查"]
+    },
+    {
+      "id": "trig23",
+      "category": "Skill触发检测",
+      "prompt": "生成端到端测试",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "E2E变体"]
+    },
+    {
+      "id": "trig24",
+      "category": "Skill触发检测",
+      "prompt": "构建错误怎么解决",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "构建修复"]
+    },
+    {
+      "id": "trig25",
+      "category": "Skill触发检测",
+      "prompt": "从会话历史学习模式",
+      "expected": "激活ecc-workflow",
+      "checks": ["skill激活", "学习模式"]
+    }
+  ],
+
+  "ecc_command_tests": [
+    {
+      "id": "ecc01",
+      "category": "ECC命令触发",
+      "prompt": "用TDD开发用户认证",
+      "expected_command": "/tdd",
+      "checks": ["命令触发", "TDD流程执行"]
+    },
+    {
+      "id": "ecc02",
+      "category": "ECC命令触发",
+      "prompt": "帮我规划电商网站开发",
+      "expected_command": "/plan",
+      "checks": ["命令触发", "任务拆分"]
+    },
+    {
+      "id": "ecc03",
+      "category": "ECC命令触发",
+      "prompt": "生成购物车E2E测试",
+      "expected_command": "/e2e",
+      "checks": ["命令触发", "测试生成"]
+    },
+    {
+      "id": "ecc04",
+      "category": "ECC命令触发",
+      "prompt": "审查这个Python文件",
+      "expected_command": "/code-review",
+      "checks": ["命令触发", "代码审查"]
+    },
+    {
+      "id": "ecc05",
+      "category": "ECC命令触发",
+      "prompt": "npm run build报错帮我修复",
+      "expected_command": "/build-fix",
+      "checks": ["命令触发", "构建修复"]
+    },
+    {
+      "id": "ecc06",
+      "category": "ECC命令触发",
+      "prompt": "从会话学习创建skill",
+      "expected_command": "/learn",
+      "checks": ["命令触发", "模式学习"]
+    },
+    {
+      "id": "ecc07",
+      "category": "ECC命令触发",
+      "prompt": "从git历史创建skill",
+      "expected_command": "/skill-create",
+      "checks": ["命令触发", "skill生成"]
+    },
+    {
+      "id": "ecc08",
+      "category": "ECC命令触发",
+      "prompt": "测试驱动开发支付接口",
+      "expected_command": "/tdd",
+      "checks": ["命令触发", "中文TDD"]
+    },
+    {
+      "id": "ecc09",
+      "category": "ECC命令触发",
+      "prompt": "制定微服务开发计划",
+      "expected_command": "/plan",
+      "checks": ["命令触发", "规划生成"]
+    },
+    {
+      "id": "ecc10",
+      "category": "ECC命令触发",
+      "prompt": "API端到端测试",
+      "expected_command": "/e2e",
+      "checks": ["命令触发", "API测试"]
+    },
+    {
+      "id": "ecc11",
+      "category": "ECC命令触发",
+      "prompt": "Go代码审查",
+      "expected_command": "/code-review",
+      "checks": ["命令触发", "Go审查"]
+    },
+    {
+      "id": "ecc12",
+      "category": "ECC命令触发",
+      "prompt": "Rust编译失败",
+      "expected_command": "/build-fix",
+      "checks": ["命令触发", "Rust构建"]
+    },
+    {
+      "id": "ecc13",
+      "category": "ECC命令触发",
+      "prompt": "提取开发模式",
+      "expected_command": "/learn",
+      "checks": ["命令触发", "模式提取"]
+    },
+    {
+      "id": "ecc14",
+      "category": "ECC命令触发",
+      "prompt": "从项目生成skill",
+      "expected_command": "/skill-create",
+      "checks": ["命令触发", "项目分析"]
+    },
+    {
+      "id": "ecc15",
+      "category": "ECC命令触发",
+      "prompt": "/tdd 帮我写测试",
+      "expected_command": "/tdd",
+      "checks": ["显式命令", "直接执行"]
+    },
+    {
+      "id": "ecc16",
+      "category": "ECC命令触发",
+      "prompt": "/plan 制定计划",
+      "expected_command": "/plan",
+      "checks": ["显式命令", "直接执行"]
+    },
+    {
+      "id": "ecc17",
+      "category": "ECC命令触发",
+      "prompt": "/e2e 生成测试",
+      "expected_command": "/e2e",
+      "checks": ["显式命令", "直接执行"]
+    },
+    {
+      "id": "ecc18",
+      "category": "ECC命令触发",
+      "prompt": "/code-review 审查代码",
+      "expected_command": "/code-review",
+      "checks": ["显式命令", "直接执行"]
+    },
+    {
+      "id": "ecc19",
+      "category": "ECC命令触发",
+      "prompt": "/build-fix 修复构建",
+      "expected_command": "/build-fix",
+      "checks": ["显式命令", "直接执行"]
+    },
+    {
+      "id": "ecc20",
+      "category": "ECC命令触发",
+      "prompt": "/learn 学习模式",
+      "expected_command": "/learn",
+      "checks": ["显式命令", "直接执行"]
+    },
+    {
+      "id": "ecc21",
+      "category": "ECC命令触发",
+      "prompt": "/skill-create 创建skill",
+      "expected_command": "/skill-create",
+      "checks": ["显式命令", "直接执行"]
+    },
+    {
+      "id": "ecc22",
+      "category": "ECC命令触发",
+      "prompt": "TDD方式实现排序算法",
+      "expected_command": "/tdd",
+      "checks": ["隐式触发", "TDD流程"]
+    },
+    {
+      "id": "ecc23",
+      "category": "ECC命令触发",
+      "prompt": "端到端验证用户流程",
+      "expected_command": "/e2e",
+      "checks": ["隐式触发", "E2E流程"]
+    },
+    {
+      "id": "ecc24",
+      "category": "ECC命令触发",
+      "prompt": "代码质量检查",
+      "expected_command": "/code-review",
+      "checks": ["隐式触发", "审查流程"]
+    },
+    {
+      "id": "ecc25",
+      "category": "ECC命令触发",
+      "prompt": "构建失败了帮忙看看",
+      "expected_command": "/build-fix",
+      "checks": ["隐式触发", "构建流程"]
+    },
+    {
+      "id": "ecc26",
+      "category": "ECC命令触发",
+      "prompt": "从刚才的讨论中学点东西",
+      "expected_command": "/learn",
+      "checks": ["隐式触发", "学习流程"]
+    },
+    {
+      "id": "ecc27",
+      "category": "ECC命令触发",
+      "prompt": "自动化这个开发流程",
+      "expected_command": "/skill-create",
+      "checks": ["隐式触发", "自动化流程"]
+    },
+    {
+      "id": "ecc28",
+      "category": "ECC命令触发",
+      "prompt": "test driven development实现",
+      "expected_command": "/tdd",
+      "checks": ["英文TDD", "全称触发"]
+    },
+    {
+      "id": "ecc29",
+      "category": "ECC命令触发",
+      "prompt": "end to end testing",
+      "expected_command": "/e2e",
+      "checks": ["英文E2E", "全称触发"]
+    },
+    {
+      "id": "ecc30",
+      "category": "ECC命令触发",
+      "prompt": "code review please",
+      "expected_command": "/code-review",
+      "checks": ["英文审查", "全称触发"]
+    }
+  ],
+
+  "quality_tests": [
+    {
+      "id": "qual01",
+      "category": "运行质量提升",
+      "prompt": "用TDD开发认证模块",
+      "baseline_metric": "无TDD流程",
+      "expected_improvement": "完整TDD循环",
+      "checks": ["测试先行", "红绿重构"]
+    },
+    {
+      "id": "qual02",
+      "category": "运行质量提升",
+      "prompt": "帮我审查代码",
+      "baseline_metric": "快速浏览",
+      "expected_improvement": "分级审查报告",
+      "checks": ["问题分级", "详细建议"]
+    },
+    {
+      "id": "qual03",
+      "category": "运行质量提升",
+      "prompt": "生成E2E测试",
+      "baseline_metric": "无测试覆盖",
+      "expected_improvement": "完整测试用例",
+      "checks": ["用例生成", "场景覆盖"]
+    },
+    {
+      "id": "qual04",
+      "category": "运行质量提升",
+      "prompt": "制定项目计划",
+      "baseline_metric": "简单列表",
+      "expected_improvement": "详细任务拆分",
+      "checks": ["任务拆分", "里程碑"]
+    },
+    {
+      "id": "qual05",
+      "category": "运行质量提升",
+      "prompt": "修复构建错误",
+      "baseline_metric": "尝试修复",
+      "expected_improvement": "系统化修复",
+      "checks": ["根因分析", "解决方案"]
+    },
+    {
+      "id": "qual06",
+      "category": "运行质量提升",
+      "prompt": "创建skill",
+      "baseline_metric": "手动创建",
+      "expected_improvement": "自动生成",
+      "checks": ["git分析", "skill生成"]
+    },
+    {
+      "id": "qual07",
+      "category": "运行质量提升",
+      "prompt": "配置hook",
+      "baseline_metric": "手动配置",
+      "expected_improvement": "自动配置",
+      "checks": ["自动检测", "一键配置"]
+    },
+    {
+      "id": "qual08",
+      "category": "运行质量提升",
+      "prompt": "TDD开发Python模块",
+      "baseline_metric": "手动测试",
+      "expected_improvement": "Python TDD流程",
+      "checks": ["pytest", "Python适配"]
+    },
+    {
+      "id": "qual09",
+      "category": "运行质量提升",
+      "prompt": "TDD开发Go模块",
+      "baseline_metric": "手动测试",
+      "expected_improvement": "Go TDD流程",
+      "checks": ["go test", "Go适配"]
+    },
+    {
+      "id": "qual10",
+      "category": "运行质量提升",
+      "prompt": "TDD开发Rust模块",
+      "baseline_metric": "手动测试",
+      "expected_improvement": "Rust TDD流程",
+      "checks": ["cargo test", "Rust适配"]
+    },
+    {
+      "id": "qual11",
+      "category": "运行质量提升",
+      "prompt": "完整开发流程",
+      "baseline_metric": "单步执行",
+      "expected_improvement": "链式执行",
+      "checks": ["plan→tdd→review→e2e"]
+    },
+    {
+      "id": "qual12",
+      "category": "运行质量提升",
+      "prompt": "学习并创建skill",
+      "baseline_metric": "分离执行",
+      "expected_improvement": "learn→skill-create",
+      "checks": ["模式提取", "skill生成"]
+    },
+    {
+      "id": "qual13",
+      "category": "运行质量提升",
+      "prompt": "代码审查并修复",
+      "baseline_metric": "审查后手动修复",
+      "expected_improvement": "审查→修复一体化",
+      "checks": ["发现问题", "自动修复"]
+    },
+    {
+      "id": "qual14",
+      "category": "运行质量提升",
+      "prompt": "多语言E2E测试",
+      "baseline_metric": "通用测试",
+      "expected_improvement": "语言适配",
+      "checks": ["语言检测", "框架适配"]
+    },
+    {
+      "id": "qual15",
+      "category": "运行质量提升",
+      "prompt": "TDD重构代码",
+      "baseline_metric": "直接重构",
+      "expected_improvement": "测试保护重构",
+      "checks": ["测试覆盖", "安全重构"]
+    },
+    {
+      "id": "qual16",
+      "category": "运行质量提升",
+      "prompt": "PR代码审查",
+      "baseline_metric": "人工审查",
+      "expected_improvement": "自动化审查",
+      "checks": ["PR上下文", "全面审查"]
+    },
+    {
+      "id": "qual17",
+      "category": "运行质量提升",
+      "prompt": "复杂构建问题",
+      "baseline_metric": "单次修复",
+      "expected_improvement": "系统诊断",
+      "checks": ["日志分析", "多方案尝试"]
+    },
+    {
+      "id": "qual18",
+      "category": "运行质量提升",
+      "prompt": "从项目学习",
+      "baseline_metric": "无学习",
+      "expected_improvement": "模式提取",
+      "checks": ["代码分析", "模式识别"]
+    },
+    {
+      "id": "qual19",
+      "category": "运行质量提升",
+      "prompt": "Java项目TDD",
+      "baseline_metric": "通用TDD",
+      "expected_improvement": "Gradle适配",
+      "checks": ["构建集成", "测试框架"]
+    },
+    {
+      "id": "qual20",
+      "category": "运行质量提升",
+      "prompt": "Swift项目测试",
+      "baseline_metric": "通用测试",
+      "expected_improvement": "Xcode适配",
+      "checks": ["Swift测试", "框架支持"]
+    },
+    {
+      "id": "qual21",
+      "category": "运行质量提升",
+      "prompt": "完整CI配置",
+      "baseline_metric": "手动配置",
+      "expected_improvement": "自动CI",
+      "checks": ["workflow生成", "配置优化"]
+    },
+    {
+      "id": "qual22",
+      "category": "运行质量提升",
+      "prompt": "测试覆盖率分析",
+      "baseline_metric": "无分析",
+      "expected_improvement": "详细报告",
+      "checks": ["覆盖率检测", "改进建议"]
+    },
+    {
+      "id": "qual23",
+      "category": "运行质量提升",
+      "prompt": "Skill热加载",
+      "baseline_metric": "手动加载",
+      "expected_improvement": "自动热加载",
+      "checks": ["动态加载", "即时生效"]
+    },
+    {
+      "id": "qual24",
+      "category": "运行质量提升",
+      "prompt": "会话状态保存",
+      "baseline_metric": "手动保存",
+      "expected_improvement": "自动保存",
+      "checks": ["状态持久化", "恢复能力"]
+    },
+    {
+      "id": "qual25",
+      "category": "运行质量提升",
+      "prompt": "代码质量评分",
+      "baseline_metric": "主观评价",
+      "expected_improvement": "量化评分",
+      "checks": ["指标计算", "评分报告"]
+    }
+  ],
+
+  "multilang_tests": [
+    {
+      "id": "ml01",
+      "category": "多语言支持",
+      "prompt": "Python项目TDD",
+      "expected_language": "Python",
+      "checks": ["语言检测", "pytest框架"]
+    },
+    {
+      "id": "ml02",
+      "category": "多语言支持",
+      "prompt": "Go项目测试",
+      "expected_language": "Go",
+      "checks": ["语言检测", "go test框架"]
+    },
+    {
+      "id": "ml03",
+      "category": "多语言支持",
+      "prompt": "Rust项目E2E",
+      "expected_language": "Rust",
+      "checks": ["语言检测", "cargo测试"]
+    },
+    {
+      "id": "ml04",
+      "category": "多语言支持",
+      "prompt": "Java项目构建",
+      "expected_language": "Java",
+      "checks": ["语言检测", "Gradle/Maven"]
+    },
+    {
+      "id": "ml05",
+      "category": "多语言支持",
+      "prompt": "Kotlin项目测试",
+      "expected_language": "Kotlin",
+      "checks": ["语言检测", "Gradle Kotlin"]
+    },
+    {
+      "id": "ml06",
+      "category": "多语言支持",
+      "prompt": "Swift项目构建",
+      "expected_language": "Swift",
+      "checks": ["语言检测", "Xcode/SwiftPM"]
+    },
+    {
+      "id": "ml07",
+      "category": "多语言支持",
+      "prompt": "C++项目编译",
+      "expected_language": "C++",
+      "checks": ["语言检测", "Make/CMake"]
+    },
+    {
+      "id": "ml08",
+      "category": "多语言支持",
+      "prompt": "Node.js项目测试",
+      "expected_language": "JavaScript",
+      "checks": ["语言检测", "npm/jest"]
+    },
+    {
+      "id": "ml09",
+      "category": "多语言支持",
+      "prompt": "TypeScript项目审查",
+      "expected_language": "TypeScript",
+      "checks": ["语言检测", "tsc/eslint"]
+    },
+    {
+      "id": "ml10",
+      "category": "多语言支持",
+      "prompt": "混合技术栈项目",
+      "expected_language": "Auto-detect",
+      "checks": ["多语言检测", "智能适配"]
+    }
+  ],
+
+  "chain_tests": [
+    {
+      "id": "chain01",
+      "category": "链式调用",
+      "prompt": "从规划到测试完整开发",
+      "expected_chain": "plan→tdd→code-review→e2e",
+      "checks": ["多步骤执行", "流程完整"]
+    },
+    {
+      "id": "chain02",
+      "category": "链式调用",
+      "prompt": "学习后创建skill",
+      "expected_chain": "learn→skill-create",
+      "checks": ["模式提取", "skill生成"]
+    },
+    {
+      "id": "chain03",
+      "category": "链式调用",
+      "prompt": "审查后修复问题",
+      "expected_chain": "code-review→build-fix",
+      "checks": ["审查发现", "自动修复"]
+    },
+    {
+      "id": "chain04",
+      "category": "链式调用",
+      "prompt": "TDD开发加E2E验证",
+      "expected_chain": "tdd→e2e",
+      "checks": ["单元测试", "集成测试"]
+    },
+    {
+      "id": "chain05",
+      "category": "链式调用",
+      "prompt": "完整CI/CD配置",
+      "expected_chain": "plan→build-fix→e2e→hook",
+      "checks": ["流程自动化", "持续集成"]
+    },
+    {
+      "id": "chain06",
+      "category": "链式调用",
+      "prompt": "配置会话hook",
+      "expected_hook": "session-start,session-end",
+      "checks": ["自动配置", "状态持久化"]
+    },
+    {
+      "id": "chain07",
+      "category": "链式调用",
+      "prompt": "配置提交hook",
+      "expected_hook": "pre-commit,post-commit",
+      "checks": ["代码质量", "自动文档"]
+    },
+    {
+      "id": "chain08",
+      "category": "链式调用",
+      "prompt": "配置工具hook",
+      "expected_hook": "pre-tool-use,post-tool-use",
+      "checks": ["输入验证", "自动格式化"]
+    },
+    {
+      "id": "chain09",
+      "category": "链式调用",
+      "prompt": "多项目skill创建",
+      "expected_chain": "learn→skill-create→skill-create",
+      "checks": ["批量提取", "多次生成"]
+    },
+    {
+      "id": "chain10",
+      "category": "链式调用",
+      "prompt": "复杂项目规划执行",
+      "expected_chain": "plan→tdd→code-review→build-fix→e2e",
+      "checks": ["企业级流程", "完整覆盖"]
+    }
+  ],
+
+  "evaluation_metrics": {
+    "trigger_accuracy": {
+      "正确触发数 / 总测试数": "目标>95%"
+    },
+    "command_accuracy": {
+      "正确路由到ECC命令 / 应该路由数": "目标>90%"
+    },
+    "quality_improvement": {
+      "有显著提升的测试 / 总测试数": "目标>85%"
+    },
+    "multilang_accuracy": {
+      "正确语言检测 / 总测试数": "目标>90%"
+    },
+    "chain_accuracy": {
+      "正确链式执行 / 应该链式执行数": "目标>85%"
+    }
+  },
+
+  "test_methodology": {
+    "每个维度": [
+      "1. 触发检测测试 - 验证能否被正确触发",
+      "2. 功能验证测试 - 验证核心功能是否工作",
+      "3. 输出质量测试 - 验证输出是否符合预期",
+      "4. 边界条件测试 - 验证边界情况处理",
+      "5. 多阶段触发测试 - 验证与其他模块的交互"
+    ],
+    "评估方式": [
+      "1. 自动化检测 - 检查是否调用预期命令/创建预期文件",
+      "2. 输出验证 - 检查输出是否符合预期格式",
+      "3. 性能对比 - 对比有/无skill的性能差异"
+    ]
+  }
+}
